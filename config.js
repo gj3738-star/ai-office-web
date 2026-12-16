@@ -5,8 +5,8 @@
  */
 window.AI_OFFICE_CONFIG = {
   // 예: "1234567890-abcdefg.apps.googleusercontent.com"
-  GOOGLE_CLIENT_ID: "YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com",
+  GOOGLE_CLIENT_ID: "896437361948-q7v9h3mo43uiualtvdn2n723f3k02uhj.apps.googleusercontent.com",
 
   // 예: "https://ai-office-relay.onrender.com" (끝에 슬래시 없이)
-  RELAY_API_BASE: "https://YOUR-RELAY-SERVICE.onrender.com"
+  RELAY_API_BASE: "https://ai-office-relay-0hzv.onrender.com"
 };
