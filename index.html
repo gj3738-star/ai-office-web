@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fffdf8">
+  <title>AI 비서실</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer onload="window.__onGoogleScriptLoad && window.__onGoogleScriptLoad()"></script>
+</head>
+<body>
+  <!-- Google 로그인 게이트 -->
+  <div id="login-gate" class="gate">
+    <div class="gate-card">
+      <div class="gate-badge">AI OFFICE</div>
+      <h1>AI 비서실</h1>
+      <p class="gate-desc">피클(김군) · 메타 뮤즈(박군)와 함께하는<br>4·6·8턴 자동 회의 비서실</p>
+      <div id="google-btn" class="google-btn"></div>
+      <p id="login-status" class="login-status" role="status" aria-live="polite"></p>
+      <p class="gate-note">허용된 Google 계정으로만 로그인할 수 있어요.</p>
+    </div>
+  </div>
+
+  <!-- 로그인 후 앱 -->
+  <div id="app" class="app hidden">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true">🤖</span>
+        <div class="brand-text">
+          <h1>AI 비서실</h1>
+          <p id="user-email" class="user-email"></p>
+        </div>
+      </div>
+      <button id="logout-btn" class="logout-btn" type="button">로그아웃</button>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="비서실 탭">
+      <button id="tab-btn-instructions" class="tab active" type="button" role="tab" data-tab="instructions" aria-selected="true">📋 비서실 지시</button>
+      <button id="tab-btn-room" class="tab" type="button" role="tab" data-tab="room" aria-selected="false">💬 에이전트 채팅방</button>
+    </nav>
+
+    <main class="main">
+      <!-- 탭 1: 비서실 지시 -->
+      <section id="panel-instructions" class="panel" role="tabpanel" aria-labelledby="tab-btn-instructions">
+        <div id="instructions-messages" class="messages"></div>
+        <div id="instructions-status" class="status-line" role="status" aria-live="polite"></div>
+
+        <div class="composer">
+          <div class="composer-toolbar">
+            <label class="target-select-wrap" for="target-select">
+              <span>대상</span>
+              <select id="target-select" aria-label="1회 질문 대상 선택">
+                <option value="agent-room">메타 뮤즈 (agent-room)</option>
+                <option value="pickle">피클 · 김군 (pickle)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="mode-toggle" role="group" aria-label="질문 방식 선택">
+            <button id="mode-single" class="mode-btn active" type="button" data-mode="single" aria-pressed="true">💬 1회 질문</button>
+            <button id="mode-meeting" class="mode-btn" type="button" data-mode="meeting" aria-pressed="false">🤝 자동 회의</button>
+          </div>
+
+          <div id="meeting-options" class="meeting-options hidden">
+            <div class="meeting-options-row">
+              <span class="meeting-options-label">턴 수</span>
+              <div class="turn-pills" role="group" aria-label="회의 턴 수">
+                <button class="turn-pill" type="button" data-turns="4">4턴</button>
+                <button class="turn-pill" type="button" data-turns="6">6턴</button>
+                <button class="turn-pill" type="button" data-turns="8">8턴</button>
+              </div>
+            </div>
+            <p id="meeting-hint" class="meeting-hint"></p>
+          </div>
+
+          <div class="composer-input-row">
+            <textarea id="message-input" rows="1" enterkeyhint="send" placeholder="메타 뮤즈(박군)에게 1회 질문을 입력하세요"></textarea>
+            <button id="send-btn" class="send-btn" type="button">전송</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 탭 2: 에이전트 채팅방 -->
+      <section id="panel-room" class="panel hidden" role="tabpanel" aria-labelledby="tab-btn-room">
+        <div class="room-toolbar">
+          <span id="room-info" class="room-info"></span>
+          <button id="tidy-btn" class="tidy-btn" type="button" aria-pressed="false" title="화면 표시만 정리합니다(서버 데이터는 그대로)">정리</button>
+        </div>
+        <div id="room-messages" class="messages room-messages"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden" role="alert"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
